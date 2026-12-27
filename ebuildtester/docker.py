@@ -78,7 +78,8 @@ class Docker:
                                   stderr=subprocess.PIPE,
                                   stdin=None if interactive
                                   else subprocess.DEVNULL,
-                                  universal_newlines=True)
+                                  universal_newlines=True,
+                                  errors="replace")
         readers = [Thread(target=self._reader, args=(stream, name))
                    for stream, name in ((docker.stdout, "stdout"),
                                         (docker.stderr, "stderr"))]
